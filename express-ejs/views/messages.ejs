@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<h1>Submitted Messages</h1>
+<% if (messages.length === 0) { %>
+  <p>No messages submitted yet.</p>
+<% } else { %>
+  <ul>
+    <% messages.forEach(msg => { %>
+      <li><strong><%= msg.name %></strong> (<%= msg.email %>): <%= msg.message %></li>
+    <% }) %>
+  </ul>
+<% } %>
+<%- include('partials/footer') %>

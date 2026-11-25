@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛒 ShopEase Store</h1>
+    <nav>
+      <button id="tab-products" class="active" onclick="showTab('products')">Products</button>
+      <button id="tab-cart" onclick="showTab('cart')">Cart (<span id="cart-count">0</span>)</button>
+      <button id="tab-orders" onclick="showTab('orders')">My Orders</button>
+      <a href="/seller.html">Seller Panel</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- 1. Products Tab -->
+    <section id="section-products">
+      <h2>All Products</h2>
+      <div id="products-grid" class="grid"></div>
+    </section>
+
+    <!-- 2. Cart & Payment Tab -->
+    <section id="section-cart" class="hidden">
+      <h2>Your Shopping Cart</h2>
+      <div id="cart-items"></div>
+      <div id="checkout-box" class="form-box hidden">
+        <h3>Total Amount: ₹<span id="cart-total">0</span></h3>
+        <label>Select Payment Method:</label>
+        <select id="payment-method">
+          <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+          <option value="Credit/Debit Card">Credit / Debit Card</option>
+          <option value="Net Banking">Net Banking</option>
+        </select>
+        <button class="btn btn-success" onclick="payNow()">Pay Now</button>
+      </div>
+    </section>
+
+    <!-- 3. My Orders Tab -->
+    <section id="section-orders" class="hidden">
+      <h2>Successful Orders</h2>
+      <div id="orders-list"></div>
+    </section>
+  </div>
+
+  <script src="shop.js"></script>
+</body>
+</html>
